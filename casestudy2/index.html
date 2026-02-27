@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MyLibrary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <b style="font-size: 20px;">MyLibrary</b>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('books')">Books</a>
+        <a id="issued-link" href="#" onclick="showPage('issued')">Issued</a>
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+        <a id="login-link" href="#" onclick="showPage('login')">Login</a>
+        <a id="signup-link" href="#" onclick="showPage('signup')">Signup</a>
+        <a id="logout-link" href="#" onclick="logout()">Logout</a>
+    </nav>
+    <main>
+        <section id="home" class="page active">
+            <div class="banner">
+                <h1>Welcome to MyLibrary</h1>
+                <p>Your portal to digital books.</p>
+            </div>
+            <h3>Why choose us?</h3>
+            <ul>
+                <li>Digital records</li>
+                <li>Easy UI</li>
+                <li>Free to use</li>
+            </ul>
+        </section>
+        <section id="signup" class="page">
+            <h2 style="text-align:center">Signup</h2>
+            <form id="signup-form">
+                <input id="s-name" type="text" placeholder="Full Name" required>
+                <input id="s-email" type="email" placeholder="Email" required>
+                <input id="s-pass" type="password" placeholder="Password" required>
+                <button>Sign Up</button>
+            </form>
+        </section>
+        <section id="login" class="page">
+            <h2 style="text-align:center">Login</h2>
+            <form id="login-form">
+                <input id="l-email" type="email" placeholder="Email" required>
+                <input id="l-pass" type="password" placeholder="Password" required>
+                <button>Login</button>
+            </form>
+        </section>
+        <section id="books" class="page">
+            <h2>Library Books</h2>
+            <div class="filters">
+                <input id="search-bar" type="text" placeholder="Search title/author..." oninput="renderBooks()">
+                <select id="cat-filter" onchange="renderBooks()">
+                    <option value="all">All</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Science">Science</option>
+                    <option value="History">History</option>
+                </select>
+            </div>
+            <div id="book-list" class="book-list"></div>
+        </section>
+        <section id="issued" class="page">
+            <h2>Issued Books</h2>
+            <div id="issued-list" class="book-list"></div>
+        </section>
+        <section id="about" class="page">
+            <h2>About MyLibrary</h2>
+            <p>A simple digital library management system designed for beginners.</p>
+            <p>Mission: Knowledge for all.</p>
+        </section>
+        <section id="contact" class="page">
+            <h2 style="text-align:center">Contact Us</h2>
+            <form onsubmit="alert('Sent!'); this.reset(); return false;">
+                <input placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button>Send</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>123 Knowledge St | Mon-Sat 9-8 | support@mylibrary.com</p>
+        <p>Copyright 2026 MyLibrary</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
